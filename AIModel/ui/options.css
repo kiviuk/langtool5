@@ -8,6 +8,16 @@
   --ok: #4caf50;
 }
 
+body.light-theme {
+  --bg: #f5f5f5;        /* Soft gray background instead of white */
+  --text: #2c2c2c;      /* Softer black text */
+  --muted: #6b6b6b;     /* Muted gray for labels */
+  --panel: #e8e8e8;     /* Light gray panels */
+  --border: #d4d4d4;    /* Subtle border */
+  --input: #fafafa;     /* Off-white inputs */
+  --ok: #2e7d32;        /* Darker green */
+}
+
 body {
   margin: 0;
   padding: 24px;
@@ -46,6 +56,10 @@ select {
   border: 1px solid var(--border);
   background: var(--input);
   color: var(--text);
+}
+
+input[type="checkbox"] {  /* ← Add this */
+  margin-right: 8px;
 }
 
 .status {
