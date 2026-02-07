@@ -5,6 +5,7 @@
 
 import { mountAIModelPanel } from '../AIModel/ui/panel.js';
 import { mountUIPreferencesPanel } from '../UIPreferences/ui/panel.js';
+import { mountShortcutsPanel } from '../Shortcuts/ui/panel.js'; // ✅ Add this
 
 document.addEventListener('DOMContentLoaded', async () => {
   const statusEl = document.getElementById('status');
@@ -18,7 +19,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   // Mount all domain panels (order doesn't matter)
   await Promise.all([
     mountUIPreferencesPanel(),
-    mountAIModelPanel()
+    mountAIModelPanel(),
+    mountShortcutsPanel() // ✅ Add this
   ]);
 
   console.log('[Options] All panels mounted');

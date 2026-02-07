@@ -76,3 +76,80 @@ input[type="checkbox"] {
   color: var(--ok);
   max-width: 520px;
 }
+
+/* Keyboard Shortcuts */
+.shortcut-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.shortcut-display {
+  flex: 1;
+  background: var(--input);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 16px;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.shortcut-display .no-shortcut,
+.shortcut-display .recording {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.key-pill {
+  background: #fff;
+  border: 1px solid #c0c0c0;
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-family: system-ui, monospace;
+  font-size: 13px;
+  font-weight: 500;
+  color: #333;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+}
+
+body.light-theme .key-pill {
+  background: #fff;
+  border-color: #c0c0c0;
+  color: #333;
+}
+
+.key-pill.modifier {
+  background: #e8f4fd;
+  border-color: #7ec3f3;
+  color: #0066cc;
+}
+
+body.light-theme .key-pill.modifier {
+  background: #e8f4fd;
+  border-color: #7ec3f3;
+  color: #0066cc;
+}
+
+.ai-btn.secondary {
+  background: #64748b;
+}
+
+.ai-btn.secondary:hover {
+  background: #475569;
+}
+
+.ai-btn.recording {
+  background: #ef4444;
+}
+
+.ai-btn.recording:hover {
+  background: #dc2626;
+}
+
+.hidden {
+  display: none;
+}

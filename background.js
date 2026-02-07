@@ -3,11 +3,13 @@
  */
 
 import { AIModelService } from './AIModel/service.js';
+import { ShortcutsService } from './Shortcuts/service.js'; // ✅ Add this
 
 console.log('[Background] Loading...');
 
 // Initialize the AIModel service once
 await AIModelService.init();
+await ShortcutsService.init(); // ✅ Add this
 
 // Subscribe to changes
 AIModelService.subscribe(event => {
@@ -36,6 +38,11 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
     sendResponse({ apiKey: AIModelService.getApiKey() });
   }
   
+  // ✅ Add shortcut query
+  if (message.action === 'GET_SHORTCUT') {
+    sendResponse({ shortcut: ShortcutsService.getShortcut() });
+  }
+
   return true;
 });
 
