@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Extension Settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <h1>Settings</h1>
+
+<!-- UIPreferences Panel -->
+<section class="panel">
+  <h2>Appearance</h2>
+  <label>
+    <input type="checkbox" id="ui-dark-mode" />
+    Dark Mode
+  </label>
+</section>
+
+<!-- AIModel Panel -->
+<section class="panel">
+  <h2>AI Model Configuration</h2>
+  
+  <label for="ai-api-key">OpenRouter API Key:</label>
+  <input type="password" id="ai-api-key" placeholder="sk-or-v1-..." />
+
+  <label for="ai-model-select">Choose your default model:</label>
+  <select id="ai-model-select"></select>
+</section>
+
+<!-- Shared status message -->
+<div id="status" class="status" aria-live="polite"></div>
+
+<script type="module" src="options.js"></script>
+
+  </body>
+</html>

@@ -31,7 +31,7 @@
   },
 
   "options_ui": {
-    "page": "AIModel/ui/options.html",
+    "page": "OptionsPage/options.html",
     "open_in_tab": true
   }
 }
