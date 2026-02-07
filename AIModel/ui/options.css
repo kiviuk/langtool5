@@ -1,0 +1,56 @@
+:root {
+  --bg: #121212;
+  --text: #eaeaea;
+  --muted: #a9a9a9;
+  --panel: #1b1b1b;
+  --border: #333;
+  --input: #0f0f0f;
+  --ok: #4caf50;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: 18px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 12px;
+  max-width: 520px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+input[type="password"],
+select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--input);
+  color: var(--text);
+}
+
+.status {
+  height: 18px;
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--ok);
+}

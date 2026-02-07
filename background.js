@@ -1,0 +1,42 @@
+/**
+ * Background Script - Initializes Services
+ */
+
+import { AIModelService } from './AIModel/service.js';
+
+console.log('[Background] Loading...');
+
+// Initialize the AIModel service once
+await AIModelService.init();
+
+// Subscribe to changes
+AIModelService.subscribe(event => {
+  console.log('[Background] AIModel event:', event);
+  console.log('[Background] event.type =', event.type);  // ← Just add this line
+  console.log('[Background] Is MODEL_CHANGED?', event.type === 'MODEL_CHANGED');  // ← And this
+  
+  // Example: Update badge when model changes
+  if (event.type === 'MODEL_CHANGED') {
+
+    console.log('[Background] Inside if block');  // ← And this
+    browser.browserAction.setBadgeText({ text: '✓' });
+    setTimeout(() => {
+      browser.browserAction.setBadgeText({ text: '' });
+    }, 2000);
+  }
+});
+
+// Example: Expose to content scripts via messaging
+browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  if (message.action === 'GET_MODEL') {
+    sendResponse({ modelId: AIModelService.getModelId() });
+  }
+  
+  if (message.action === 'GET_API_KEY') {
+    sendResponse({ apiKey: AIModelService.getApiKey() });
+  }
+  
+  return true;
+});
+
+console.log('[Background] Ready. Current model:', AIModelService.getModelId());
