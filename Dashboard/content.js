@@ -4,6 +4,8 @@
 
 console.log('[AI Assistant] Content script loaded');
 
+const dashboard = new AIDashboard();
+
 // Get shortcut from background
 let savedShortcut = null;
 
@@ -27,22 +29,6 @@ try {
   console.error('[AI Assistant] Failed to inject CSS:', err);
 }
 
-// Inject Dashboard JS
-try {
-  const dashboardScript = document.createElement('script');
-  dashboardScript.src = browser.runtime.getURL('Dashboard/dashboard.js');
-  dashboardScript.onload = () => {
-    console.log('[AI Assistant] Dashboard JS loaded');
-  };
-  dashboardScript.onerror = (err) => {
-    console.error('[AI Assistant] Failed to load dashboard.js:', err);
-  };
-  (document.head || document.documentElement).appendChild(dashboardScript);
-  console.log('[AI Assistant] Dashboard JS script tag added');
-} catch (err) {
-  console.error('[AI Assistant] Failed to inject dashboard.js:', err);
-}
-
 // Listen for keyboard events
 document.addEventListener('keydown', (e) => {
   if (!savedShortcut) return;
@@ -52,7 +38,7 @@ document.addEventListener('keydown', (e) => {
     e.stopPropagation();
     
     console.log('[AI Assistant] 🔥 Shortcut detected!');
-    window.postMessage({ type: 'TOGGLE_AI_DASHBOARD' }, '*');
+    dashboard.toggle();  // ✅ Direct call, no postMessage
   }
 }, true);
 

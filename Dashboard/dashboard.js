@@ -316,18 +316,3 @@ class AIDashboard {
     }
   }
 }
-
-// Export singleton instance
-window.aiDashboard = new AIDashboard();
-console.log('[Dashboard.js] AIDashboard class created:', window.aiDashboard);
-
-// Listen for toggle messages from content script
-window.addEventListener('message', (event) => {
-  if (event.source !== window) return;
-  
-  if (event.data && event.data.type === 'TOGGLE_AI_DASHBOARD') {
-    console.log('[Dashboard.js] Received toggle command');
-    window.aiDashboard.toggle();
-  }
-});
-
