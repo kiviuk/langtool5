@@ -426,146 +426,145 @@
   opacity: 0.9;
 }
 
-/* Dark Mode */
-@media (prefers-color-scheme: dark) {
-  .ai-writing-suggestions {
-    background: #1e1e1e;
-    border-color: #444;
-    color: #e0e0e0;
-  }
-
-  .ai-popup-header {
-    background: #2d2d2d;
-    border-bottom-color: #444;
-  }
-
-  .ai-header-title {
-    color: #60a5fa;
-  }
-
-  .ai-main-wrapper {
-    background: #1e1e1e;
-    border-top: 1px solid #333;
-  }
-
-  .ai-col-left {
-    background: #1e1e1e;
-    border-right-color: #333;
-  }
-
-  .ai-col-right {
-    background: #252525;
-  }
-
-  .suggestion-section {
-    border-bottom-color: #333;
-  }
-
-  .section-title {
-    color: #999;
-  }
-
-  .suggestion-item {
-    background: #2d2d2d;
-  }
-
-  .suggestion-item:hover {
-    background: #3b3b3b;
-    border-color: #3b82f6;
-  }
-
-  .suggestion-header {
-    color: #f1f5f9;
-  }
-
-  .explanation {
-    color: #94a3b8;
-    border-top-color: #3f3f46;
-  }
-
-  .rephrase-card {
-    background: #2a2a2a !important;
-    border-color: #444 !important;
-  }
-
-  .rephrase-original-label {
-    color: #7a9a7a;
-  }
-
-  .rephrase-original-text {
-    color: #888;
-  }
-
-  .rephrase-option-btn {
-    background: #333;
-    border-color: #555;
-    color: #ccc;
-  }
-
-  .rephrase-option-btn:hover {
-    background: #444;
-    border-color: #666;
-  }
-
-  .vocab-card {
-    background: #2d2d2d;
-    border-color: #444;
-  }
-
-  .vocab-card:hover {
-    background: #3a3a3a;
-    border-color: #3b82f6;
-  }
-
-  .vocab-synonym {
-    color: #e0e0e0;
-  }
-
-  .empty-state {
-    color: #666;
-  }
-
-  .ai-writing-suggestions::-webkit-scrollbar-track {
-    background: #2d2d2d;
-  }
-
-  .ai-writing-suggestions::-webkit-scrollbar-thumb {
-    background: #666;
-  }
-
-  .suggestion-item.error-item {
-    background: #2d1f1f !important;
-    border-color: #7f1d1d !important;
-  }
-
-  .suggestion-item.error-item:hover {
-    background: #3d2f2f !important;
-  }
-
-  .ai-model-section {
-    background: #27272a;
-    border-top-color: #3f3f46;
-  }
-
-  .ai-model-indicator {
-    color: #94a3b8;
-  }
-
-  .ai-current-model {
-    color: #e2e8f0;
-  }
-
-  .ai-popup-model-select {
-    background: #1f1f22;
-    border-color: #3f3f46;
-    color: #e2e8f0;
-  }
-
-  .ai-settings-link {
-    color: #6b7280;
-  }
-
-  .ai-settings-link:hover {
-    color: #94a3b8;
-  }
+/* Dark Mode - Extension Setting Override */
+.ai-writing-suggestions.ai-force-dark {
+  background: #1e1e1e;
+  border-color: #444;
+  color: #e0e0e0;
 }
+
+.ai-writing-suggestions.ai-force-dark .ai-popup-header {
+  background: #2d2d2d;
+  border-bottom-color: #444;
+}
+
+.ai-writing-suggestions.ai-force-dark .ai-header-title {
+  color: #60a5fa;
+}
+
+.ai-writing-suggestions.ai-force-dark .ai-main-wrapper {
+  background: #1e1e1e;
+  border-top: 1px solid #333;
+}
+
+.ai-writing-suggestions.ai-force-dark .ai-col-left {
+  background: #1e1e1e;
+  border-right-color: #333;
+}
+
+.ai-writing-suggestions.ai-force-dark .ai-col-right {
+  background: #252525;
+}
+
+.ai-writing-suggestions.ai-force-dark .suggestion-section {
+  border-bottom-color: #333;
+}
+
+.ai-writing-suggestions.ai-force-dark .section-title {
+  color: #999;
+}
+
+.ai-writing-suggestions.ai-force-dark .suggestion-item {
+  background: #2d2d2d;
+}
+
+.ai-writing-suggestions.ai-force-dark .suggestion-item:hover {
+  background: #3b3b3b;
+  border-color: #3b82f6;
+}
+
+.ai-writing-suggestions.ai-force-dark .suggestion-header {
+  color: #f1f5f9;
+}
+
+.ai-writing-suggestions.ai-force-dark .explanation {
+  color: #94a3b8;
+  border-top-color: #3f3f46;
+}
+
+.ai-writing-suggestions.ai-force-dark .rephrase-card {
+  background: #2a2a2a !important;
+  border-color: #444 !important;
+}
+
+.ai-writing-suggestions.ai-force-dark .rephrase-original-label {
+  color: #7a9a7a;
+}
+
+.ai-writing-suggestions.ai-force-dark .rephrase-original-text {
+  color: #888;
+}
+
+.ai-writing-suggestions.ai-force-dark .rephrase-option-btn {
+  background: #333;
+  border-color: #555;
+  color: #ccc;
+}
+
+.ai-writing-suggestions.ai-force-dark .rephrase-option-btn:hover {
+  background: #444;
+  border-color: #666;
+}
+
+.ai-writing-suggestions.ai-force-dark .vocab-card {
+  background: #2d2d2d;
+  border-color: #444;
+}
+
+.ai-writing-suggestions.ai-force-dark .vocab-card:hover {
+  background: #3a3a3a;
+  border-color: #3b82f6;
+}
+
+.ai-writing-suggestions.ai-force-dark .vocab-synonym {
+  color: #e0e0e0;
+}
+
+.ai-writing-suggestions.ai-force-dark .empty-state {
+  color: #666;
+}
+
+.ai-writing-suggestions.ai-force-dark::-webkit-scrollbar-track {
+  background: #2d2d2d;
+}
+
+.ai-writing-suggestions.ai-force-dark::-webkit-scrollbar-thumb {
+  background: #666;
+}
+
+.ai-writing-suggestions.ai-force-dark .suggestion-item.error-item {
+  background: #2d1f1f !important;
+  border-color: #7f1d1d !important;
+}
+
+.ai-writing-suggestions.ai-force-dark .suggestion-item.error-item:hover {
+  background: #3d2f2f !important;
+}
+
+.ai-writing-suggestions.ai-force-dark .ai-model-section {
+  background: #27272a;
+  border-top-color: #3f3f46;
+}
+
+.ai-writing-suggestions.ai-force-dark .ai-model-indicator {
+  color: #94a3b8;
+}
+
+.ai-writing-suggestions.ai-force-dark .ai-current-model {
+  color: #e2e8f0;
+}
+
+.ai-writing-suggestions.ai-force-dark .ai-popup-model-select {
+  background: #1f1f22;
+  border-color: #3f3f46;
+  color: #e2e8f0;
+}
+
+.ai-writing-suggestions.ai-force-dark .ai-settings-link {
+  color: #6b7280;
+}
+
+.ai-writing-suggestions.ai-force-dark .ai-settings-link:hover {
+  color: #94a3b8;
+}
+

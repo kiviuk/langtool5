@@ -4,12 +4,14 @@
 
 import { AIModelService } from './AIModel/service.js';
 import { ShortcutsService } from './Shortcuts/service.js'; // ✅ Add this
+import { UIPreferencesService } from './UIPreferences/service.js'; // ✅ ADD
 
 console.log('[Background] Loading...');
 
 // Initialize the AIModel service once
 await AIModelService.init();
 await ShortcutsService.init(); // ✅ Add this
+await UIPreferencesService.init(); // ✅ ADD
 
 // Subscribe to changes
 AIModelService.subscribe(event => {
@@ -41,6 +43,11 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
   // ✅ Add shortcut query
   if (message.action === 'GET_SHORTCUT') {
     sendResponse({ shortcut: ShortcutsService.getShortcut() });
+  }
+
+  // ✅ ADD THIS:
+  if (message.action === 'GET_DARK_MODE') {
+    sendResponse({ darkMode: UIPreferencesService.isDarkMode() });
   }
 
   return true;

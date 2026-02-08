@@ -58,8 +58,24 @@ function matchesShortcut(event, shortcut) {
   return hasCtrl && hasShift && hasAlt && hasMeta;
 }
 
+// ✅ ADD: Read dark mode preference and apply it
+browser.storage.local.get(['uiPreferences.darkMode']).then(result => {
+  const isDark = result['uiPreferences.darkMode'] ?? true;
+  if (isDark) {
+    dashboard.container?.classList.add('ai-force-dark');
+  }
+});
+
 // Listen for changes to shortcut
 browser.storage.onChanged.addListener((changes, area) => {
+
+  // Dark Mode changed
+  if (area === 'local' && changes['uiPreferences.darkMode']) {
+    const isDark = changes['uiPreferences.darkMode'].newValue;
+    dashboard.container?.classList.toggle('ai-force-dark', isDark);
+  }
+
+  // Shortcut changed
   if (area === 'local' && changes['shortcuts.toggleAssistant']) {
     savedShortcut = changes['shortcuts.toggleAssistant'].newValue;
     console.log('[AI Assistant] Shortcut updated:', savedShortcut);

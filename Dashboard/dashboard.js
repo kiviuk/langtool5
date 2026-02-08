@@ -66,7 +66,7 @@ class AIDashboard {
     this.dragOffset = { x: 0, y: 0 };
   }
 
-  inject() {
+  async inject() {
     if (this.container) return;
 
     // Create container
@@ -74,6 +74,18 @@ class AIDashboard {
     this.container.className = 'ai-writing-suggestions';
     this.container.innerHTML = this.getHTML();
     document.body.appendChild(this.container);
+
+    // ✅ Ask background script for dark mode preference
+    try {
+      const response = await browser.runtime.sendMessage({ action: 'GET_DARK_MODE' });
+      const isDark = response.darkMode ?? true;
+      if (isDark) {
+        this.container.classList.add('ai-force-dark');
+        console.log('[Dashboard] Dark mode applied');
+      }
+    } catch (err) {
+      console.error('[Dashboard] Failed to load dark mode preference:', err);
+    }
 
     // Position dashboard (center-right of viewport)
     this.container.style.top = '100px';
