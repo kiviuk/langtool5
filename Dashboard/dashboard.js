@@ -1,10 +1,12 @@
 /**
- * Dashboard Logic - AI Writing Assistant
+ * Content Script - AI Writing Assistant Dashboard
  */
 
-console.log('[Dashboard.js] Script starting to execute...');
+console.log('[AI Assistant] Content script loaded');
 
-// Dummy data for testing
+// ============================================
+// Dummy Data
+// ============================================
 const DUMMY_DATA = {
   corrections: [
     {
@@ -46,18 +48,21 @@ const DUMMY_DATA = {
     {
       word: "assess",
       synonym: "evaluate",
-      symbol: "???",
+      symbol: "??",
       context: "More precise and analytical"
     },
     {
       word: "manipulate",
       synonym: "control",
-      symbol: "???",
+      symbol: "??",
       context: "Less negative connotation"
     }
   ]
 };
 
+// ============================================
+// Dashboard Class
+// ============================================
 class AIDashboard {
   constructor() {
     this.container = null;
@@ -73,21 +78,18 @@ class AIDashboard {
     this.container = document.createElement('div');
     this.container.className = 'ai-writing-suggestions';
     this.container.innerHTML = this.getHTML();
-    document.body.appendChild(this.container);
 
-    // ✅ Ask background script for dark mode preference
-    try {
-      const response = await browser.runtime.sendMessage({ action: 'GET_DARK_MODE' });
-      const isDark = response.darkMode ?? true;
-      if (isDark) {
-        this.container.classList.add('ai-force-dark');
-        console.log('[Dashboard] Dark mode applied');
-      }
-    } catch (err) {
-      console.error('[Dashboard] Failed to load dark mode preference:', err);
+    // Apply dark mode preference
+    const result = await browser.storage.local.get(['uiPreferences.darkMode']);
+    const isDark = result['uiPreferences.darkMode'] ?? true;
+    if (isDark) {
+      this.container.classList.add('ai-force-dark');
     }
 
-    // Position dashboard (center-right of viewport)
+    // Append to DOM
+    document.body.appendChild(this.container);
+
+    // Position dashboard
     this.container.style.top = '100px';
     this.container.style.right = '50px';
 
@@ -122,7 +124,7 @@ class AIDashboard {
       <div class="ai-model-section">
         <span class="ai-model-indicator">Currently using:</span>
         <span class="ai-current-model">GPT-4o Mini</span>
-        <a href="#" class="ai-settings-link">More models in settings </a>
+        <a href="#" class="ai-settings-link">More models in settings ?</a>
       </div>
     `;
   }
@@ -132,16 +134,11 @@ class AIDashboard {
     const closeBtn = this.container.querySelector('.ai-close-btn');
     const refreshBtn = this.container.querySelector('.ai-refresh-btn');
 
-    // Close button
     closeBtn.addEventListener('click', () => this.hide());
-
-    // Refresh button
     refreshBtn.addEventListener('click', () => {
       console.log('[Dashboard] Refresh clicked');
-      // TODO: Trigger new AI analysis
     });
 
-    // Dragging
     header.addEventListener('mousedown', (e) => this.startDrag(e));
     document.addEventListener('mousemove', (e) => this.drag(e));
     document.addEventListener('mouseup', () => this.stopDrag());
@@ -149,9 +146,19 @@ class AIDashboard {
 
   startDrag(e) {
     this.isDragging = true;
+    
     const rect = this.container.getBoundingClientRect();
+    
+    // Convert from right-positioning to left-positioning
+    this.container.style.left = `${rect.left}px`;
+    this.container.style.top = `${rect.top}px`;
+    this.container.style.right = 'auto';
+    this.container.style.bottom = 'auto';
+    
+    // Calculate offset
     this.dragOffset.x = e.clientX - rect.left;
     this.dragOffset.y = e.clientY - rect.top;
+    
     this.container.querySelector('.ai-popup-header').classList.add('draggable-header');
   }
 
@@ -163,7 +170,6 @@ class AIDashboard {
 
     this.container.style.left = `${x}px`;
     this.container.style.top = `${y}px`;
-    this.container.style.right = 'auto';
   }
 
   stopDrag() {
@@ -271,7 +277,6 @@ class AIDashboard {
       </div>
     `;
 
-    // Wire up alternative buttons
     card.querySelectorAll('.rephrase-option-btn').forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -306,8 +311,8 @@ class AIDashboard {
     return card;
   }
 
-  show() {
-    if (!this.container) this.inject();
+  async show() {
+    if (!this.container) await this.inject();
     this.container.classList.add('show');
     this.isVisible = true;
     console.log('[Dashboard] Shown');
@@ -320,11 +325,79 @@ class AIDashboard {
     console.log('[Dashboard] Hidden');
   }
 
-  toggle() {
+  async toggle() {
     if (this.isVisible) {
       this.hide();
     } else {
-      this.show();
+      await this.show();
     }
   }
+}
+
+// ============================================
+// Content Script Integration
+// ============================================
+
+const dashboard = new AIDashboard();
+
+// Load shortcut from background
+let savedShortcut = null;
+
+browser.runtime.sendMessage({ action: 'GET_SHORTCUT' })
+  .then(response => {
+    savedShortcut = response.shortcut;
+    console.log('[AI Assistant] Loaded shortcut:', savedShortcut);
+  })
+  .catch(err => {
+    console.error('[AI Assistant] Failed to load shortcut:', err);
+  });
+
+// Listen for keyboard events
+document.addEventListener('keydown', (e) => {
+  if (!savedShortcut) return;
+
+  if (matchesShortcut(e, savedShortcut)) {
+    e.preventDefault();
+    e.stopPropagation();
+    
+    console.log('[AI Assistant] ?? Shortcut detected!');
+    dashboard.toggle();
+  }
+}, true);
+
+// Listen for storage changes
+browser.storage.onChanged.addListener((changes, area) => {
+  if (area !== 'local') return;
+
+  // Dark mode changed
+  if (changes['uiPreferences.darkMode']) {
+    const isDark = changes['uiPreferences.darkMode'].newValue;
+    if (dashboard.container) {
+      dashboard.container.classList.toggle('ai-force-dark', isDark);
+    }
+    console.log('[AI Assistant] Dark mode updated:', isDark);
+  }
+
+  // Shortcut changed
+  if (changes['shortcuts.toggleAssistant']) {
+    savedShortcut = changes['shortcuts.toggleAssistant'].newValue;
+    console.log('[AI Assistant] Shortcut updated:', savedShortcut);
+  }
+});
+
+// Helper function
+function matchesShortcut(event, shortcut) {
+  if (!shortcut) return false;
+
+  const eventKey = event.key.toLowerCase();
+  const shortcutKey = shortcut.key.toLowerCase();
+
+  if (eventKey !== shortcutKey) return false;
+
+  const hasCtrl = shortcut.modifiers.includes('ctrl') === event.ctrlKey;
+  const hasShift = shortcut.modifiers.includes('shift') === event.shiftKey;
+  const hasAlt = shortcut.modifiers.includes('alt') === event.altKey;
+  const hasMeta = shortcut.modifiers.includes('meta') === event.metaKey;
+
+  return hasCtrl && hasShift && hasAlt && hasMeta;
 }

@@ -32,16 +32,10 @@
     {
       "matches": ["<all_urls>"],
       "js": [
-        "Dashboard/dashboard.js",
-        "Dashboard/content.js"
+        "Dashboard/dashboard.js"
       ],
       "css": ["Dashboard/dashboard.css"]
     }
-  ],
-
-  "web_accessible_resources": [
-    "Dashboard/dashboard.css",
-    "Dashboard/dashboard.js"
   ],
 
   "browser_action": {
