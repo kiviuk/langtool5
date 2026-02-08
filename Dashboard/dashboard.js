@@ -4,6 +4,8 @@
 
 console.log("[AI Assistant] Content script loaded");
 
+import { sanitizeAIResponse } from "./dataSanitizer.js";
+
 // ============================================
 // Dummy Data
 // ============================================
@@ -69,6 +71,15 @@ class AIDashboard {
 		this.isVisible = false;
 		this.isDragging = false;
 		this.dragOffset = { x: 0, y: 0 };
+		this.assistantResponse = null;
+	}
+
+	setAssistantResponse(assistantResponse) {
+		this.assistantResponse = assistantResponse;
+	}
+
+	getAssistantResponse() {
+		return this.assistantResponse;
 	}
 
 	async inject() {
@@ -97,7 +108,8 @@ class AIDashboard {
 		this.setupEventListeners();
 
 		// Render dummy data
-		this.render(DUMMY_DATA);
+		this.setAssistantResponse(sanitizeAIResponse(DUMMY_DATA));
+		this.render();
 
 		console.log("[Dashboard] Injected into page");
 	}
@@ -182,7 +194,10 @@ class AIDashboard {
 			.classList.remove("draggable-header");
 	}
 
-	render(data) {
+	render() {
+		const data = this.getAssistantResponse();
+		if (!data) return;
+
 		const leftCol = this.container.querySelector("#ai-left-col");
 		const rightCol = this.container.querySelector("#ai-right-col");
 
