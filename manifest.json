@@ -2,25 +2,44 @@
   "manifest_version": 2,
   "name": "AI Text Observer",
   "version": "1.1",
-  
+  "description": "AI-powered writing assistance",
+
   "icons": {
     "48": "icons/icon-48.png",
+    "32": "icons/icon-32.png",
     "96": "icons/icon-96.png",
     "128": "icons/icon-128.png"
   },
 
-  "permissions": ["storage"],
-  
+  "permissions": [
+    "storage",
+    "activeTab",
+    "<all_urls>"
+  ],
+
   "browser_specific_settings": {
     "gecko": {
-      "id": "ai-text-observer@example.com",
+      "id": "your-addon-id@example.com",
       "strict_min_version": "89.0"
     }
   },
-  
+
   "background": {
     "page": "background.html"
   },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["Dashboard/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "web_accessible_resources": [
+    "Dashboard/dashboard.css",
+    "Dashboard/dashboard.js"
+  ],
 
   "browser_action": {
     "default_title": "AI Text Observer",
