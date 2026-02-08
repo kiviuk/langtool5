@@ -2,108 +2,108 @@
  * Content Script - AI Writing Assistant Dashboard
  */
 
-console.log('[AI Assistant] Content script loaded');
+console.log("[AI Assistant] Content script loaded");
 
 // ============================================
 // Dummy Data
 // ============================================
 const DUMMY_DATA = {
-  corrections: [
-    {
-      original: "recieve",
-      suggestion: "receive",
-      explanation: "Common spelling mistake",
-      type: "spelling"
-    },
-    {
-      original: "You was wrong",
-      suggestion: "You were wrong",
-      explanation: "Subject-verb agreement",
-      type: "grammar"
-    },
-    {
-      original: "in order to",
-      suggestion: "to",
-      explanation: "More concise phrasing",
-      type: "clarity"
-    }
-  ],
-  rephrasing: [
-    {
-      original: "This helps to engage the readers effectively",
-      alternatives: [
-        "This engages readers effectively",
-        "This draws readers' attention",
-        "This captures reader interest"
-      ]
-    }
-  ],
-  vocabulary: [
-    {
-      word: "manage",
-      synonym: "administer",
-      symbol: "??",
-      context: "Used in formal business contexts"
-    },
-    {
-      word: "assess",
-      synonym: "evaluate",
-      symbol: "??",
-      context: "More precise and analytical"
-    },
-    {
-      word: "manipulate",
-      synonym: "control",
-      symbol: "??",
-      context: "Less negative connotation"
-    }
-  ]
+	corrections: [
+		{
+			original: "recieve",
+			suggestion: "receive",
+			explanation: "Common spelling mistake",
+			type: "spelling",
+		},
+		{
+			original: "You was wrong",
+			suggestion: "You were wrong",
+			explanation: "Subject-verb agreement",
+			type: "grammar",
+		},
+		{
+			original: "in order to",
+			suggestion: "to",
+			explanation: "More concise phrasing",
+			type: "clarity",
+		},
+	],
+	rephrasing: [
+		{
+			original: "This helps to engage the readers effectively",
+			alternatives: [
+				"This engages readers effectively",
+				"This draws readers' attention",
+				"This captures reader interest",
+			],
+		},
+	],
+	vocabulary: [
+		{
+			word: "manage",
+			synonym: "administer",
+			symbol: "??",
+			context: "Used in formal business contexts",
+		},
+		{
+			word: "assess",
+			synonym: "evaluate",
+			symbol: "??",
+			context: "More precise and analytical",
+		},
+		{
+			word: "manipulate",
+			synonym: "control",
+			symbol: "??",
+			context: "Less negative connotation",
+		},
+	],
 };
 
 // ============================================
 // Dashboard Class
 // ============================================
 class AIDashboard {
-  constructor() {
-    this.container = null;
-    this.isVisible = false;
-    this.isDragging = false;
-    this.dragOffset = { x: 0, y: 0 };
-  }
+	constructor() {
+		this.container = null;
+		this.isVisible = false;
+		this.isDragging = false;
+		this.dragOffset = { x: 0, y: 0 };
+	}
 
-  async inject() {
-    if (this.container) return;
+	async inject() {
+		if (this.container) return;
 
-    // Create container
-    this.container = document.createElement('div');
-    this.container.className = 'ai-writing-suggestions';
-    this.container.innerHTML = this.getHTML();
+		// Create container
+		this.container = document.createElement("div");
+		this.container.className = "ai-writing-suggestions";
+		this.container.innerHTML = this.getHTML();
 
-    // Apply dark mode preference
-    const result = await browser.storage.local.get(['uiPreferences.darkMode']);
-    const isDark = result['uiPreferences.darkMode'] ?? true;
-    if (isDark) {
-      this.container.classList.add('ai-force-dark');
-    }
+		// Apply dark mode preference
+		const result = await browser.storage.local.get(["uiPreferences.darkMode"]);
+		const isDark = result["uiPreferences.darkMode"] ?? true;
+		if (isDark) {
+			this.container.classList.add("ai-force-dark");
+		}
 
-    // Append to DOM
-    document.body.appendChild(this.container);
+		// Append to DOM
+		document.body.appendChild(this.container);
 
-    // Position dashboard
-    this.container.style.top = '100px';
-    this.container.style.right = '50px';
+		// Position dashboard
+		this.container.style.top = "100px";
+		this.container.style.right = "50px";
 
-    // Wire up events
-    this.setupEventListeners();
+		// Wire up events
+		this.setupEventListeners();
 
-    // Render dummy data
-    this.render(DUMMY_DATA);
+		// Render dummy data
+		this.render(DUMMY_DATA);
 
-    console.log('[Dashboard] Injected into page');
-  }
+		console.log("[Dashboard] Injected into page");
+	}
 
-  getHTML() {
-    return `
+	getHTML() {
+		return `
       <div class="ai-popup-header">
         <div class="ai-header-title">Writing Intelligence</div>
         <div>
@@ -127,124 +127,129 @@ class AIDashboard {
         <a href="#" class="ai-settings-link">More models in settings ?</a>
       </div>
     `;
-  }
+	}
 
-  setupEventListeners() {
-    const header = this.container.querySelector('.ai-popup-header');
-    const closeBtn = this.container.querySelector('.ai-close-btn');
-    const refreshBtn = this.container.querySelector('.ai-refresh-btn');
+	setupEventListeners() {
+		const header = this.container.querySelector(".ai-popup-header");
+		const closeBtn = this.container.querySelector(".ai-close-btn");
+		const refreshBtn = this.container.querySelector(".ai-refresh-btn");
 
-    closeBtn.addEventListener('click', () => this.hide());
-    refreshBtn.addEventListener('click', () => {
-      console.log('[Dashboard] Refresh clicked');
-    });
+		closeBtn.addEventListener("click", () => this.hide());
+		refreshBtn.addEventListener("click", () => {
+			console.log("[Dashboard] Refresh clicked");
+		});
 
-    header.addEventListener('mousedown', (e) => this.startDrag(e));
-    document.addEventListener('mousemove', (e) => this.drag(e));
-    document.addEventListener('mouseup', () => this.stopDrag());
-  }
+		header.addEventListener("mousedown", (e) => this.startDrag(e));
+		document.addEventListener("mousemove", (e) => this.drag(e));
+		document.addEventListener("mouseup", () => this.stopDrag());
+	}
 
-  startDrag(e) {
-    this.isDragging = true;
-    
-    const rect = this.container.getBoundingClientRect();
-    
-    // Convert from right-positioning to left-positioning
-    this.container.style.left = `${rect.left}px`;
-    this.container.style.top = `${rect.top}px`;
-    this.container.style.right = 'auto';
-    this.container.style.bottom = 'auto';
-    
-    // Calculate offset
-    this.dragOffset.x = e.clientX - rect.left;
-    this.dragOffset.y = e.clientY - rect.top;
-    
-    this.container.querySelector('.ai-popup-header').classList.add('draggable-header');
-  }
+	startDrag(e) {
+		this.isDragging = true;
 
-  drag(e) {
-    if (!this.isDragging) return;
+		const rect = this.container.getBoundingClientRect();
 
-    const x = e.clientX - this.dragOffset.x;
-    const y = e.clientY - this.dragOffset.y;
+		// Convert from right-positioning to left-positioning
+		this.container.style.left = `${rect.left}px`;
+		this.container.style.top = `${rect.top}px`;
+		this.container.style.right = "auto";
+		this.container.style.bottom = "auto";
 
-    this.container.style.left = `${x}px`;
-    this.container.style.top = `${y}px`;
-  }
+		// Calculate offset
+		this.dragOffset.x = e.clientX - rect.left;
+		this.dragOffset.y = e.clientY - rect.top;
 
-  stopDrag() {
-    if (!this.isDragging) return;
-    this.isDragging = false;
-    this.container.querySelector('.ai-popup-header').classList.remove('draggable-header');
-  }
+		this.container
+			.querySelector(".ai-popup-header")
+			.classList.add("draggable-header");
+	}
 
-  render(data) {
-    const leftCol = this.container.querySelector('#ai-left-col');
-    const rightCol = this.container.querySelector('#ai-right-col');
+	drag(e) {
+		if (!this.isDragging) return;
 
-    leftCol.innerHTML = '';
-    rightCol.innerHTML = '';
+		const x = e.clientX - this.dragOffset.x;
+		const y = e.clientY - this.dragOffset.y;
 
-    // Render corrections
-    if (data.corrections && data.corrections.length > 0) {
-      const section = document.createElement('div');
-      section.className = 'suggestion-section';
-      section.innerHTML = '<div class="section-title">Corrections</div>';
+		this.container.style.left = `${x}px`;
+		this.container.style.top = `${y}px`;
+	}
 
-      data.corrections.forEach(item => {
-        const card = this.createCorrectionCard(item);
-        section.appendChild(card);
-      });
+	stopDrag() {
+		if (!this.isDragging) return;
+		this.isDragging = false;
+		this.container
+			.querySelector(".ai-popup-header")
+			.classList.remove("draggable-header");
+	}
 
-      leftCol.appendChild(section);
-    }
+	render(data) {
+		const leftCol = this.container.querySelector("#ai-left-col");
+		const rightCol = this.container.querySelector("#ai-right-col");
 
-    // Render rephrasing
-    if (data.rephrasing && data.rephrasing.length > 0) {
-      const section = document.createElement('div');
-      section.className = 'suggestion-section';
-      section.innerHTML = '<div class="section-title">Rephrase</div>';
+		leftCol.innerHTML = "";
+		rightCol.innerHTML = "";
 
-      data.rephrasing.forEach(item => {
-        const card = this.createRephraseCard(item);
-        section.appendChild(card);
-      });
+		// Render corrections
+		if (data.corrections && data.corrections.length > 0) {
+			const section = document.createElement("div");
+			section.className = "suggestion-section";
+			section.innerHTML = '<div class="section-title">Corrections</div>';
 
-      leftCol.appendChild(section);
-    }
+			data.corrections.forEach((item) => {
+				const card = this.createCorrectionCard(item);
+				section.appendChild(card);
+			});
 
-    // Render vocabulary
-    if (data.vocabulary && data.vocabulary.length > 0) {
-      const section = document.createElement('div');
-      section.className = 'suggestion-section';
-      section.innerHTML = '<div class="section-title">Vocabulary</div>';
+			leftCol.appendChild(section);
+		}
 
-      data.vocabulary.forEach(item => {
-        const card = this.createVocabCard(item);
-        section.appendChild(card);
-      });
+		// Render rephrasing
+		if (data.rephrasing && data.rephrasing.length > 0) {
+			const section = document.createElement("div");
+			section.className = "suggestion-section";
+			section.innerHTML = '<div class="section-title">Rephrase</div>';
 
-      rightCol.appendChild(section);
-    }
+			data.rephrasing.forEach((item) => {
+				const card = this.createRephraseCard(item);
+				section.appendChild(card);
+			});
 
-    // Show empty state if no data
-    if (leftCol.children.length === 0) {
-      leftCol.innerHTML = '<div class="empty-state">No suggestions yet</div>';
-    }
-    if (rightCol.children.length === 0) {
-      rightCol.innerHTML = '<div class="empty-state">No vocabulary suggestions</div>';
-    }
-  }
+			leftCol.appendChild(section);
+		}
 
-  createCorrectionCard(item) {
-    const card = document.createElement('div');
-    card.className = 'suggestion-item';
+		// Render vocabulary
+		if (data.vocabulary && data.vocabulary.length > 0) {
+			const section = document.createElement("div");
+			section.className = "suggestion-section";
+			section.innerHTML = '<div class="section-title">Vocabulary</div>';
 
-    card.innerHTML = `
+			data.vocabulary.forEach((item) => {
+				const card = this.createVocabCard(item);
+				section.appendChild(card);
+			});
+
+			rightCol.appendChild(section);
+		}
+
+		// Show empty state if no data
+		if (leftCol.children.length === 0) {
+			leftCol.innerHTML = '<div class="empty-state">No suggestions yet</div>';
+		}
+		if (rightCol.children.length === 0) {
+			rightCol.innerHTML =
+				'<div class="empty-state">No vocabulary suggestions</div>';
+		}
+	}
+
+	createCorrectionCard(item) {
+		const card = document.createElement("div");
+		card.className = "suggestion-item";
+
+		card.innerHTML = `
       <div class="suggestion-header-container">
         <div class="suggestion-header">
           <span style="text-decoration: line-through; color: #94a3b8; font-size: 11px;">${item.original}</span>
-          <span style="margin: 0 6px;"></span>
+          <span style="margin: 0 6px;">➜</span>
           <span style="font-weight: 700;">${item.suggestion}</span>
         </div>
         <span class="type-badge ${item.type}">FIX</span>
@@ -252,24 +257,24 @@ class AIDashboard {
       <div class="explanation">${item.explanation}</div>
     `;
 
-    card.addEventListener('click', () => {
-      console.log('[Dashboard] Clicked correction:', item);
-      card.classList.add('removing');
-      setTimeout(() => card.remove(), 200);
-    });
+		card.addEventListener("click", () => {
+			console.log("[Dashboard] Clicked correction:", item);
+			card.classList.add("removing");
+			setTimeout(() => card.remove(), 200);
+		});
 
-    return card;
-  }
+		return card;
+	}
 
-  createRephraseCard(item) {
-    const card = document.createElement('div');
-    card.className = 'suggestion-item rephrase-card';
+	createRephraseCard(item) {
+		const card = document.createElement("div");
+		card.className = "suggestion-item rephrase-card";
 
-    const optionsHTML = item.alternatives
-      .map(alt => `<button class="rephrase-option-btn">${alt}</button>`)
-      .join('');
+		const optionsHTML = item.alternatives
+			.map((alt) => `<button class="rephrase-option-btn">${alt}</button>`)
+			.join("");
 
-    card.innerHTML = `
+		card.innerHTML = `
       <div class="rephrase-original-label">Rewrite Selection:</div>
       <div class="rephrase-original-text">"${item.original}"</div>
       <div class="rephrase-options-container">
@@ -277,23 +282,23 @@ class AIDashboard {
       </div>
     `;
 
-    card.querySelectorAll('.rephrase-option-btn').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        console.log('[Dashboard] Clicked alternative:', btn.textContent);
-        card.classList.add('removing');
-        setTimeout(() => card.remove(), 200);
-      });
-    });
+		card.querySelectorAll(".rephrase-option-btn").forEach((btn) => {
+			btn.addEventListener("click", (e) => {
+				e.stopPropagation();
+				console.log("[Dashboard] Clicked alternative:", btn.textContent);
+				card.classList.add("removing");
+				setTimeout(() => card.remove(), 200);
+			});
+		});
 
-    return card;
-  }
+		return card;
+	}
 
-  createVocabCard(item) {
-    const card = document.createElement('div');
-    card.className = 'vocab-card';
+	createVocabCard(item) {
+		const card = document.createElement("div");
+		card.className = "vocab-card";
 
-    card.innerHTML = `
+		card.innerHTML = `
       <div class="vocab-symbol">${item.symbol}</div>
       <div class="vocab-info">
         <div class="vocab-original">${item.word}</div>
@@ -302,36 +307,36 @@ class AIDashboard {
       </div>
     `;
 
-    card.addEventListener('click', () => {
-      console.log('[Dashboard] Clicked vocab:', item);
-      card.classList.add('removing');
-      setTimeout(() => card.remove(), 200);
-    });
+		card.addEventListener("click", () => {
+			console.log("[Dashboard] Clicked vocab:", item);
+			card.classList.add("removing");
+			setTimeout(() => card.remove(), 200);
+		});
 
-    return card;
-  }
+		return card;
+	}
 
-  async show() {
-    if (!this.container) await this.inject();
-    this.container.classList.add('show');
-    this.isVisible = true;
-    console.log('[Dashboard] Shown');
-  }
+	async show() {
+		if (!this.container) await this.inject();
+		this.container.classList.add("show");
+		this.isVisible = true;
+		console.log("[Dashboard] Shown");
+	}
 
-  hide() {
-    if (!this.container) return;
-    this.container.classList.remove('show');
-    this.isVisible = false;
-    console.log('[Dashboard] Hidden');
-  }
+	hide() {
+		if (!this.container) return;
+		this.container.classList.remove("show");
+		this.isVisible = false;
+		console.log("[Dashboard] Hidden");
+	}
 
-  async toggle() {
-    if (this.isVisible) {
-      this.hide();
-    } else {
-      await this.show();
-    }
-  }
+	async toggle() {
+		if (this.isVisible) {
+			this.hide();
+		} else {
+			await this.show();
+		}
+	}
 }
 
 // ============================================
@@ -343,61 +348,66 @@ const dashboard = new AIDashboard();
 // Load shortcut from background
 let savedShortcut = null;
 
-browser.runtime.sendMessage({ action: 'GET_SHORTCUT' })
-  .then(response => {
-    savedShortcut = response.shortcut;
-    console.log('[AI Assistant] Loaded shortcut:', savedShortcut);
-  })
-  .catch(err => {
-    console.error('[AI Assistant] Failed to load shortcut:', err);
-  });
+browser.runtime
+	.sendMessage({ action: "GET_SHORTCUT" })
+	.then((response) => {
+		savedShortcut = response.shortcut;
+		console.log("[AI Assistant] Loaded shortcut:", savedShortcut);
+	})
+	.catch((err) => {
+		console.error("[AI Assistant] Failed to load shortcut:", err);
+	});
 
 // Listen for keyboard events
-document.addEventListener('keydown', (e) => {
-  if (!savedShortcut) return;
+document.addEventListener(
+	"keydown",
+	(e) => {
+		if (!savedShortcut) return;
 
-  if (matchesShortcut(e, savedShortcut)) {
-    e.preventDefault();
-    e.stopPropagation();
-    
-    console.log('[AI Assistant] ?? Shortcut detected!');
-    dashboard.toggle();
-  }
-}, true);
+		if (matchesShortcut(e, savedShortcut)) {
+			e.preventDefault();
+			e.stopPropagation();
+
+			console.log("[AI Assistant] ?? Shortcut detected!");
+			dashboard.toggle();
+		}
+	},
+	true,
+);
 
 // Listen for storage changes
 browser.storage.onChanged.addListener((changes, area) => {
-  if (area !== 'local') return;
+	if (area !== "local") return;
 
-  // Dark mode changed
-  if (changes['uiPreferences.darkMode']) {
-    const isDark = changes['uiPreferences.darkMode'].newValue;
-    if (dashboard.container) {
-      dashboard.container.classList.toggle('ai-force-dark', isDark);
-    }
-    console.log('[AI Assistant] Dark mode updated:', isDark);
-  }
+	// Dark mode changed
+	if (changes["uiPreferences.darkMode"]) {
+		const isDark = changes["uiPreferences.darkMode"].newValue;
+		if (dashboard.container) {
+			dashboard.container.classList.toggle("ai-force-dark", isDark);
+		}
+		console.log("[AI Assistant] Dark mode updated:", isDark);
+	}
 
-  // Shortcut changed
-  if (changes['shortcuts.toggleAssistant']) {
-    savedShortcut = changes['shortcuts.toggleAssistant'].newValue;
-    console.log('[AI Assistant] Shortcut updated:', savedShortcut);
-  }
+	// Shortcut changed
+	if (changes["shortcuts.toggleAssistant"]) {
+		savedShortcut = changes["shortcuts.toggleAssistant"].newValue;
+		console.log("[AI Assistant] Shortcut updated:", savedShortcut);
+	}
 });
 
 // Helper function
 function matchesShortcut(event, shortcut) {
-  if (!shortcut) return false;
+	if (!shortcut) return false;
 
-  const eventKey = event.key.toLowerCase();
-  const shortcutKey = shortcut.key.toLowerCase();
+	const eventKey = event.key.toLowerCase();
+	const shortcutKey = shortcut.key.toLowerCase();
 
-  if (eventKey !== shortcutKey) return false;
+	if (eventKey !== shortcutKey) return false;
 
-  const hasCtrl = shortcut.modifiers.includes('ctrl') === event.ctrlKey;
-  const hasShift = shortcut.modifiers.includes('shift') === event.shiftKey;
-  const hasAlt = shortcut.modifiers.includes('alt') === event.altKey;
-  const hasMeta = shortcut.modifiers.includes('meta') === event.metaKey;
+	const hasCtrl = shortcut.modifiers.includes("ctrl") === event.ctrlKey;
+	const hasShift = shortcut.modifiers.includes("shift") === event.shiftKey;
+	const hasAlt = shortcut.modifiers.includes("alt") === event.altKey;
+	const hasMeta = shortcut.modifiers.includes("meta") === event.metaKey;
 
-  return hasCtrl && hasShift && hasAlt && hasMeta;
+	return hasCtrl && hasShift && hasAlt && hasMeta;
 }

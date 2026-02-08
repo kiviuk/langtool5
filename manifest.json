@@ -1,53 +1,50 @@
 {
-  "manifest_version": 2,
-  "name": "AI Text Observer",
-  "version": "1.1",
-  "description": "AI-powered writing assistance",
+	"manifest_version": 2,
+	"name": "AI Text Observer",
+	"version": "1.1",
+	"description": "AI-powered writing assistance",
 
-  "icons": {
-    "48": "icons/icon-48.png",
-    "32": "icons/icon-32.png",
-    "96": "icons/icon-96.png",
-    "128": "icons/icon-128.png"
-  },
+	"icons": {
+		"48": "icons/icon-48.png",
+		"32": "icons/icon-32.png",
+		"96": "icons/icon-96.png",
+		"128": "icons/icon-128.png"
+	},
 
-  "permissions": [
-    "storage",
-    "activeTab",
-    "<all_urls>"
-  ],
+	"permissions": ["storage", "activeTab", "<all_urls>"],
 
-  "browser_specific_settings": {
-    "gecko": {
-      "id": "your-addon-id@example.com",
-      "strict_min_version": "89.0"
-    }
-  },
+	"browser_specific_settings": {
+		"gecko": {
+			"id": "your-addon-id@example.com",
+			"strict_min_version": "89.0"
+		}
+	},
 
-  "background": {
-    "page": "background.html"
-  },
+	"background": {
+		"page": "background.html"
+	},
 
-  "content_scripts": [
-    {
-      "matches": ["<all_urls>"],
-      "js": [
-        "Dashboard/dashboard.js"
-      ],
-      "css": ["Dashboard/dashboard.css"]
-    }
-  ],
+	"content_scripts": [
+		{
+			"matches": ["<all_urls>"],
+			"js": [
+				"Dashboard/dashboard.js",
+				"https://cdn.jsdelivr.net/npm/dompurify@latest/dist/purify.min.js,"
+			],
+			"css": ["Dashboard/dashboard.css"]
+		}
+	],
 
-  "browser_action": {
-    "default_title": "AI Text Observer",
-    "default_icon": {
-      "16": "icons/icon-16.png",
-      "32": "icons/icon-32.png"
-    }
-  },
+	"browser_action": {
+		"default_title": "AI Text Observer",
+		"default_icon": {
+			"16": "icons/icon-16.png",
+			"32": "icons/icon-32.png"
+		}
+	},
 
-  "options_ui": {
-    "page": "OptionsPage/options.html",
-    "open_in_tab": true
-  }
+	"options_ui": {
+		"page": "OptionsPage/options.html",
+		"open_in_tab": true
+	}
 }

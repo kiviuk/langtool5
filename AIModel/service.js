@@ -3,26 +3,26 @@
  * Handles cross-process synchronization internally
  */
 
-import { DEFAULT_MODEL_ID, exists } from './catalog.js';
-import * as storage from './storage.js';
+import { DEFAULT_MODEL_ID, exists } from "./catalog.js";
+import * as storage from "./storage.js";
 
 // Single state object (not per-instance)
 const state = {
-  modelId: DEFAULT_MODEL_ID,
-  apiKey: null,
-  ready: false
+	modelId: DEFAULT_MODEL_ID,
+	apiKey: null,
+	ready: false,
 };
 
 const subscribers = [];
 
 const notify = (event) => {
-  subscribers.forEach(fn => {
-    try {
-      fn(event);
-    } catch (err) {
-      console.error('[AIModel] Subscriber error:', err);
-    }
-  });
+	subscribers.forEach((fn) => {
+		try {
+			fn(event);
+		} catch (err) {
+			console.error("[AIModel] Subscriber error:", err);
+		}
+	});
 };
 
 // ═══════════════════════════════════════════
@@ -31,27 +31,27 @@ const notify = (event) => {
 
 // In the storage.onChanged listener:
 browser.storage.onChanged.addListener((changes, area) => {
-  console.log('[AIModel] storage.onChanged fired:', { area, changes }); // ← ADD THIS
-  
-  if (area !== 'local') return;
+	console.log("[AIModel] storage.onChanged fired:", { area, changes }); // ← ADD THIS
 
-  const modelChange = changes['aiModel.modelId'];
-  const keyChange = changes['aiModel.apiKey'];
+	if (area !== "local") return;
 
-  console.log('[AIModel] Processing changes:', { modelChange, keyChange }); // ← ADD THIS
+	const modelChange = changes["aiModel.modelId"];
+	const keyChange = changes["aiModel.apiKey"];
 
-  if (modelChange && modelChange.newValue !== state.modelId) {
-    const prev = state.modelId;
-    state.modelId = modelChange.newValue;
-    console.log('[AIModel] Model synced from storage:', state.modelId);
-    notify({ type: 'MODEL_CHANGED', modelId: state.modelId, prev });
-  }
+	console.log("[AIModel] Processing changes:", { modelChange, keyChange }); // ← ADD THIS
 
-  if (keyChange && keyChange.newValue !== state.apiKey) {
-    state.apiKey = keyChange.newValue;
-    console.log('[AIModel] API key synced from storage');
-    notify({ type: 'API_KEY_CHANGED' });
-  }
+	if (modelChange && modelChange.newValue !== state.modelId) {
+		const prev = state.modelId;
+		state.modelId = modelChange.newValue;
+		console.log("[AIModel] Model synced from storage:", state.modelId);
+		notify({ type: "MODEL_CHANGED", modelId: state.modelId, prev });
+	}
+
+	if (keyChange && keyChange.newValue !== state.apiKey) {
+		state.apiKey = keyChange.newValue;
+		console.log("[AIModel] API key synced from storage");
+		notify({ type: "API_KEY_CHANGED" });
+	}
 });
 
 // ═══════════════════════════════════════════
@@ -59,72 +59,71 @@ browser.storage.onChanged.addListener((changes, area) => {
 // ═══════════════════════════════════════════
 
 export const AIModelService = {
-  
-  async init() {
-    if (state.ready) {
-      console.warn('[AIModel] Service already initialized');
-      return;
-    }
+	async init() {
+		if (state.ready) {
+			console.warn("[AIModel] Service already initialized");
+			return;
+		}
 
-    const persisted = await storage.load();
-    state.modelId = persisted.modelId ?? DEFAULT_MODEL_ID;
-    state.apiKey = persisted.apiKey ?? null;
-    state.ready = true;
+		const persisted = await storage.load();
+		state.modelId = persisted.modelId ?? DEFAULT_MODEL_ID;
+		state.apiKey = persisted.apiKey ?? null;
+		state.ready = true;
 
-    notify({ type: 'INITIALIZED', modelId: state.modelId });
-    console.log('[AIModel] Service initialized:', state.modelId);
-  },
+		notify({ type: "INITIALIZED", modelId: state.modelId });
+		console.log("[AIModel] Service initialized:", state.modelId);
+	},
 
-  async setModel(modelId) {
-    if (!state.ready) throw new Error('Service not initialized');
-    if (!exists(modelId)) throw new Error(`Invalid model: ${modelId}`);
+	async setModel(modelId) {
+		if (!state.ready) throw new Error("Service not initialized");
+		if (!exists(modelId)) throw new Error(`Invalid model: ${modelId}`);
 
-    const prev = state.modelId;
-    state.modelId = modelId;
-    
-    await storage.save({ modelId });
-    notify({ type: 'MODEL_CHANGED', modelId, prev });
-  },
+		const prev = state.modelId;
+		state.modelId = modelId;
 
-  async setApiKey(apiKey) {
-    if (!state.ready) throw new Error('Service not initialized');
+		await storage.save({ modelId });
+		notify({ type: "MODEL_CHANGED", modelId, prev });
+	},
 
-    const normalized = apiKey?.trim() || null;
+	async setApiKey(apiKey) {
+		if (!state.ready) throw new Error("Service not initialized");
 
-    // Domain validation
-    if (normalized && !normalized.startsWith('sk-or-')) {
-      throw new Error('API key must start with sk-or-');
-    }
+		const normalized = apiKey?.trim() || null;
 
-    state.apiKey = normalized;
-    
-    await storage.save({ apiKey: normalized });
-    notify({ type: 'API_KEY_CHANGED' });
-  },
+		// Domain validation
+		if (normalized && !normalized.startsWith("sk-or-")) {
+			throw new Error("API key must start with sk-or-");
+		}
 
-  // Queries
-  getModelId() {
-    return state.modelId;
-  },
+		state.apiKey = normalized;
 
-  getApiKey() {
-    return state.apiKey;
-  },
+		await storage.save({ apiKey: normalized });
+		notify({ type: "API_KEY_CHANGED" });
+	},
 
-  getState() {
-    return { ...state };
-  },
+	// Queries
+	getModelId() {
+		return state.modelId;
+	},
 
-  isReady() {
-    return state.ready;
-  },
+	getApiKey() {
+		return state.apiKey;
+	},
 
-  // Events
-  subscribe(fn) {
-    subscribers.push(fn);
-    return () => {
-      const index = subscribers.indexOf(fn);
-      if (index > -1) subscribers.splice(index, 1);
-    };
-  }
+	getState() {
+		return { ...state };
+	},
+
+	isReady() {
+		return state.ready;
+	},
+
+	// Events
+	subscribe(fn) {
+		subscribers.push(fn);
+		return () => {
+			const index = subscribers.indexOf(fn);
+			if (index > -1) subscribers.splice(index, 1);
+		};
+	},
 };

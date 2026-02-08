@@ -1,155 +1,157 @@
 :root {
-  --bg: #121212;
-  --text: #eaeaea;
-  --muted: #a9a9a9;
-  --panel: #1b1b1b;
-  --border: #333;
-  --input: #0f0f0f;
-  --ok: #4caf50;
+	--bg: #121212;
+	--text: #eaeaea;
+	--muted: #a9a9a9;
+	--panel: #1b1b1b;
+	--border: #333;
+	--input: #0f0f0f;
+	--ok: #4caf50;
 }
 
 body.light-theme {
-  --bg: #f5f5f5;
-  --text: #2c2c2c;
-  --muted: #6b6b6b;
-  --panel: #e8e8e8;
-  --border: #d4d4d4;
-  --input: #fafafa;
-  --ok: #2e7d32;
+	--bg: #f5f5f5;
+	--text: #2c2c2c;
+	--muted: #6b6b6b;
+	--panel: #e8e8e8;
+	--border: #d4d4d4;
+	--input: #fafafa;
+	--ok: #2e7d32;
 }
 
 body {
-  margin: 0;
-  padding: 24px;
-  font-family: system-ui, -apple-system, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  transition: background-color 0.2s, color 0.2s;
+	margin: 0;
+	padding: 24px;
+	font-family: system-ui, -apple-system, sans-serif;
+	background: var(--bg);
+	color: var(--text);
+	transition:
+		background-color 0.2s,
+		color 0.2s;
 }
 
 h1 {
-  margin: 0 0 24px;
-  font-size: 24px;
+	margin: 0 0 24px;
+	font-size: 24px;
 }
 
 h2 {
-  margin: 0 0 12px;
-  font-size: 16px;
+	margin: 0 0 12px;
+	font-size: 16px;
 }
 
 .panel {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 16px;
-  margin-bottom: 16px;
-  max-width: 520px;
+	background: var(--panel);
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	padding: 16px;
+	margin-bottom: 16px;
+	max-width: 520px;
 }
 
 label {
-  display: block;
-  font-size: 13px;
-  color: var(--muted);
-  margin-bottom: 8px;
+	display: block;
+	font-size: 13px;
+	color: var(--muted);
+	margin-bottom: 8px;
 }
 
 input[type="password"],
 select {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 10px;
-  margin-bottom: 12px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--input);
-  color: var(--text);
+	width: 100%;
+	box-sizing: border-box;
+	padding: 10px;
+	margin-bottom: 12px;
+	border-radius: 8px;
+	border: 1px solid var(--border);
+	background: var(--input);
+	color: var(--text);
 }
 
 input[type="checkbox"] {
-  margin-right: 8px;
+	margin-right: 8px;
 }
 
 .status {
-  height: 18px;
-  margin-top: 16px;
-  font-size: 13px;
-  color: var(--ok);
-  max-width: 520px;
+	height: 18px;
+	margin-top: 16px;
+	font-size: 13px;
+	color: var(--ok);
+	max-width: 520px;
 }
 
 /* Keyboard Shortcuts */
 .shortcut-row {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  margin-top: 8px;
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	margin-top: 8px;
 }
 
 .shortcut-display {
-  flex: 1;
-  background: var(--input);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 10px 16px;
-  min-height: 40px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
+	flex: 1;
+	background: var(--input);
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	padding: 10px 16px;
+	min-height: 40px;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	flex-wrap: wrap;
 }
 
 .shortcut-display .no-shortcut,
 .shortcut-display .recording {
-  color: var(--muted);
-  font-style: italic;
+	color: var(--muted);
+	font-style: italic;
 }
 
 .key-pill {
-  background: #fff;
-  border: 1px solid #c0c0c0;
-  border-radius: 4px;
-  padding: 4px 10px;
-  font-family: system-ui, monospace;
-  font-size: 13px;
-  font-weight: 500;
-  color: #333;
-  box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+	background: #fff;
+	border: 1px solid #c0c0c0;
+	border-radius: 4px;
+	padding: 4px 10px;
+	font-family: system-ui, monospace;
+	font-size: 13px;
+	font-weight: 500;
+	color: #333;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
 }
 
 body.light-theme .key-pill {
-  background: #fff;
-  border-color: #c0c0c0;
-  color: #333;
+	background: #fff;
+	border-color: #c0c0c0;
+	color: #333;
 }
 
 .key-pill.modifier {
-  background: #e8f4fd;
-  border-color: #7ec3f3;
-  color: #0066cc;
+	background: #e8f4fd;
+	border-color: #7ec3f3;
+	color: #0066cc;
 }
 
 body.light-theme .key-pill.modifier {
-  background: #e8f4fd;
-  border-color: #7ec3f3;
-  color: #0066cc;
+	background: #e8f4fd;
+	border-color: #7ec3f3;
+	color: #0066cc;
 }
 
 .ai-btn.secondary {
-  background: #64748b;
+	background: #64748b;
 }
 
 .ai-btn.secondary:hover {
-  background: #475569;
+	background: #475569;
 }
 
 .ai-btn.recording {
-  background: #ef4444;
+	background: #ef4444;
 }
 
 .ai-btn.recording:hover {
-  background: #dc2626;
+	background: #dc2626;
 }
 
 .hidden {
-  display: none;
+	display: none;
 }
