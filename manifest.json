@@ -28,8 +28,9 @@
 		{
 			"matches": ["<all_urls>"],
 			"js": [
-				"Dashboard/dashboard.js",
-				"https://cdn.jsdelivr.net/npm/dompurify@latest/dist/purify.min.js,"
+				"lib/purify.min.js",
+				"Dashboard/sanitizer.js",
+				"Dashboard/dashboard.js"
 			],
 			"css": ["Dashboard/dashboard.css"]
 		}

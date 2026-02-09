@@ -1,7 +1,7 @@
 /**
  * AI Response Sanitizer - Centralized data boundary
  */
-export function sanitizeAIResponse(rawData) {
+function sanitizeAIResponse(rawData) {
 	return {
 		corrections: (rawData.corrections || []).map((c) => ({
 			original: DOMPurify.sanitize(c.original),
@@ -21,3 +21,4 @@ export function sanitizeAIResponse(rawData) {
 		})),
 	};
 }
+window.sanitizeAIResponse = sanitizeAIResponse;

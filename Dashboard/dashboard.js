@@ -4,8 +4,6 @@
 
 console.log("[AI Assistant] Content script loaded");
 
-import { sanitizeAIResponse } from "./dataSanitizer.js";
-
 // ============================================
 // Dummy Data
 // ============================================
@@ -179,8 +177,21 @@ class AIDashboard {
 	drag(e) {
 		if (!this.isDragging) return;
 
-		const x = e.clientX - this.dragOffset.x;
-		const y = e.clientY - this.dragOffset.y;
+		// Calculate desired position
+		let x = e.clientX - this.dragOffset.x;
+		let y = e.clientY - this.dragOffset.y;
+
+		// Get viewport and element dimensions
+		const viewportWidth = window.innerWidth;
+		const viewportHeight = window.innerHeight;
+		const rect = this.container.getBoundingClientRect();
+		const elemWidth = rect.width;
+		const elemHeight = rect.height;
+
+		// Constrain to viewport (with small padding so user can still grab it)
+		const padding = 20; // pixels
+		x = Math.max(padding - elemWidth, Math.min(x, viewportWidth - padding));
+		y = Math.max(0, Math.min(y, viewportHeight - padding));
 
 		this.container.style.left = `${x}px`;
 		this.container.style.top = `${y}px`;
